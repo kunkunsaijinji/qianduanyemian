@@ -9,6 +9,8 @@ const filteredStyles = computed(() => {
   if (filter.value === 'all') return stylesCatalog
   return stylesCatalog.filter((s) => s.theme === filter.value)
 })
+const lightCount = computed(() => stylesCatalog.filter((s) => s.theme === 'light').length)
+const darkCount = computed(() => stylesCatalog.filter((s) => s.theme === 'dark').length)
 </script>
 
 <template>
@@ -17,25 +19,25 @@ const filteredStyles = computed(() => {
       <!-- Hero -->
       <header class="gh-hero">
         <div class="gh-hero-top">
-          <span class="gh-kicker">STYLE ATLAS · 12 DISTINCT FRONTEND SYSTEMS</span>
+          <span class="gh-kicker">STYLE ATLAS · {{ stylesCatalog.length }} DISTINCT FRONTEND SYSTEMS</span>
           <div class="gh-filters">
             <button :class="['gh-f-btn', { active: filter === 'all' }]" @click="filter = 'all'">
-              全部 (12)
+              全部 ({{ stylesCatalog.length }})
             </button>
             <button :class="['gh-f-btn', { active: filter === 'light' }]" @click="filter = 'light'">
-              亮色主题 (7)
+              亮色主题 ({{ lightCount }})
             </button>
             <button :class="['gh-f-btn', { active: filter === 'dark' }]" @click="filter = 'dark'">
-              暗色主题 (5)
+              暗色主题 ({{ darkCount }})
             </button>
           </div>
         </div>
 
         <h1 class="gh-title">
-          12 种前端视觉风格展厅
+          {{ stylesCatalog.length }} 种前端视觉风格展厅
         </h1>
         <p class="gh-subtitle">
-          每个页面均独立构建了专属色彩体系、字体配对、空间构图与真实 Vue 交互（合成器、命令行、几何构图器、风味轮、金融 K 线、战术沙盘等）。点击任意卡片进入全屏体验，右下角悬浮面板可随时切换。
+          每个页面均独立构建了专属色彩体系、字体配对、空间构图与真实 Vue 交互——从合成器、命令行、几何构图器、风味轮、金融 K 线、战术沙盘，到智慧医院预约、ICU 实时监护、用药安全核查、急救 CPR 节拍器、正念呼吸疗愈与基因组变异解读。点击任意卡片进入全屏体验，右下角悬浮面板可随时切换。
         </p>
       </header>
 

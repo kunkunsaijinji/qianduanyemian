@@ -30,14 +30,14 @@ const step = (delta) => {
 <template>
   <div class="sw-dock-wrap">
     <button v-if="hidden" class="sw-reopen" title="展开风格切换面板" @click="hidden = false">
-      12 Styles
+      {{ stylesCatalog.length }} Styles
     </button>
 
     <div v-else class="sw-container">
       <!-- Expandable Quick Picker -->
       <div v-if="expanded" class="sw-drawer">
         <div class="sw-drawer-head">
-          <span>切换风格 ({{ currentId || '总览' }} / 12)</span>
+          <span>切换风格 ({{ currentId || '总览' }} / {{ stylesCatalog.length }})</span>
           <button class="sw-mini-link" @click="go(''); expanded = false">返回展厅</button>
         </div>
         <div class="sw-drawer-grid">
@@ -59,7 +59,7 @@ const step = (delta) => {
         <button class="sw-btn" title="返回12风格展厅" @click="go('')">⊞ 展厅</button>
         <button class="sw-btn" title="上一个风格" @click="step(-1)">←</button>
         <button class="sw-btn sw-main-btn" @click="expanded = !expanded">
-          {{ currentId ? `${currentId}/12 风格` : '12 风格列表' }}
+          {{ currentId ? `${currentId}/${stylesCatalog.length} 风格` : `${stylesCatalog.length} 风格列表` }}
           <span>{{ expanded ? '▾' : '▴' }}</span>
         </button>
         <button class="sw-btn" title="下一个风格" @click="step(1)">→</button>

@@ -16,6 +16,12 @@ import Page09WabiSabi from './pages/Page09WabiSabi.vue'
 import Page10CyberHUD from './pages/Page10CyberHUD.vue'
 import Page11RisoPop from './pages/Page11RisoPop.vue'
 import Page12ExecutiveGlass from './pages/Page12ExecutiveGlass.vue'
+import Page13ClinicBooking from './pages/Page13ClinicBooking.vue'
+import Page14MedLabDashboard from './pages/Page14MedLabDashboard.vue'
+import Page15RxSafe from './pages/Page15RxSafe.vue'
+import Page16FirstAid from './pages/Page16FirstAid.vue'
+import Page17MindHaven from './pages/Page17MindHaven.vue'
+import Page18HelixLab from './pages/Page18HelixLab.vue'
 
 const pageMap = {
   '01': Page01Editorial,
@@ -30,6 +36,12 @@ const pageMap = {
   '10': Page10CyberHUD,
   '11': Page11RisoPop,
   '12': Page12ExecutiveGlass,
+  '13': Page13ClinicBooking,
+  '14': Page14MedLabDashboard,
+  '15': Page15RxSafe,
+  '16': Page16FirstAid,
+  '17': Page17MindHaven,
+  '18': Page18HelixLab,
 }
 
 const currentId = ref('')
